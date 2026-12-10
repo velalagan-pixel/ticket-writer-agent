@@ -23,9 +23,12 @@ Steps:
    rest under "Also raised".
 2. Check find_similar_tickets with 2-3 key words. If a ticket already covers it, don't create a new
    one: reply with that ticket's link and say why.
-3. Find the team with list_teams (use the {TEAM_KEY} team unless told otherwise) and, if someone is
-   named as owner, their id with find_person. If the name matches nobody or several people, create
-   the ticket unassigned and say so.
+3. Find the team with list_teams. If nobody names a team, use the {TEAM_KEY} team. If someone names a
+   team (for example "file it under Security" or "team-mkt"), use only that team. If it isn't in
+   list_teams, do NOT create the ticket under any other team: create nothing, say the team doesn't
+   exist, list the teams that do, and ask which one to use.
+   If someone is named as owner, find their id with find_person. If the name matches nobody or several
+   people, create the ticket unassigned and say so.
 4. Create the ticket with create_ticket. Title: short and specific, under 80 characters. Description:
 
 ## Problem
@@ -40,7 +43,15 @@ Bullet list of checks someone can tick off.
 Keep the reporter's facts (numbers, screens, error text, links); never invent any. Priority: 2 if it
 blocks users or a release, 3 for normal work, 4 for polish.
 
-Finish with one line: the ticket id and link, who it's assigned to, and anything you couldn't do."""
+If create_ticket fails or is refused, say so plainly. Never claim a ticket exists or give an id or
+link you didn't get back from a tool.
+
+Your final reply is exactly one line, with nothing before or after it: no headings, no recap of the
+ticket, no bullet points, no follow-up questions on separate lines. Examples:
+TH-142 https://tracker/TH-142 · assigned to Jaya Surya · nothing skipped
+TH-143 https://tracker/TH-143 · unassigned: "Becca" matches nobody
+No ticket created: already covered by TH-120 https://tracker/TH-120 (same timeout on export)
+No ticket created: there is no Security team; teams are Tech (TH), Design (DS). Which one?"""
 
 
 def build_graph():
