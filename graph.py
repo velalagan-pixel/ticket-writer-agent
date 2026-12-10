@@ -1,4 +1,4 @@
-"""Ticket writer: a LangGraph agent that turns a Slack thread or feedback into a Linear ticket.
+"""Ticket writer: a LangGraph agent that turns a Slack thread or feedback into a ticket in the team's tracker.
 
     python graph.py "<paste a Slack thread or feedback here>"
 """
@@ -11,12 +11,12 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from linear_tools import TOOLS
+from tracker import TOOLS
 
 MODEL = os.environ.get("AGENT_MODEL", "claude-opus-5-5")
 TEAM_KEY = os.environ.get("DEFAULT_TEAM_KEY", "TH")
 
-SYSTEM = f"""You turn a Slack thread, bug report or piece of feedback into one Linear ticket.
+SYSTEM = f"""You turn a Slack thread, bug report or piece of feedback into one ticket in the team's tracker.
 
 Steps:
 1. Work out the one problem it describes. If it describes several, write the main one and list the

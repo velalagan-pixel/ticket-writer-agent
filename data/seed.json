@@ -1,0 +1,19 @@
+{
+  "teams": [
+    {"id": "team-th", "key": "TH", "name": "Tech"},
+    {"id": "team-ds", "key": "DS", "name": "Design"}
+  ],
+  "people": [
+    {"id": "p-tanmay", "name": "Tanmay Rao", "email": "tanmay@example.com", "active": true},
+    {"id": "p-jaya", "name": "Jaya Surya", "email": "jaya@example.com", "active": true},
+    {"id": "p-rishav", "name": "Rishav Hada", "email": "rishav@example.com", "active": true},
+    {"id": "p-karthik-a", "name": "Karthik Avinash", "email": "karthik.a@example.com", "active": true},
+    {"id": "p-karthik-s", "name": "Karthik Srinivasan", "email": "karthik.s@example.com", "active": true},
+    {"id": "p-nikhil", "name": "Nikhil Pareek", "email": "nikhil@example.com", "active": true}
+  ],
+  "tickets": [
+    {"identifier": "TH-101", "number": 101, "team_id": "team-th", "title": "Run list: timed-out runs shown as Failed", "description": "", "assignee_id": "p-tanmay", "priority": 2, "status": "In Progress", "url": "https://tracker.example/TH-101", "created_at": "2026-12-01T09:00:00+00:00"},
+    {"identifier": "TH-102", "number": 102, "team_id": "team-th", "title": "Scenario picker overflows on small screens", "description": "", "assignee_id": null, "priority": 4, "status": "Todo", "url": "https://tracker.example/TH-102", "created_at": "2026-12-02T09:00:00+00:00"},
+    {"identifier": "TH-103", "number": 103, "team_id": "team-th", "title": "Login redirect loop after session expiry", "description": "", "assignee_id": "p-rishav", "priority": 2, "status": "Done", "url": "https://tracker.example/TH-103", "created_at": "2026-12-03T09:00:00+00:00"}
+  ]
+}

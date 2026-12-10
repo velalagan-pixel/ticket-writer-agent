@@ -1,6 +1,5 @@
 langgraph>=1.3
 langchain-anthropic>=1.9
-httpx
 fastapi
 uvicorn
 fi-instrumentation-otel>=1.5.0
