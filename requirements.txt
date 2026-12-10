@@ -3,3 +3,6 @@ langchain-anthropic>=1.9
 httpx
 fastapi
 uvicorn
+fi-instrumentation-otel>=1.5.0
+traceAI-langchain
+traceAI-anthropic

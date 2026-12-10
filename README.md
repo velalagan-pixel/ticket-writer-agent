@@ -29,6 +29,18 @@ $env:ANTHROPIC_API_KEY = "<your key>"; $env:LINEAR_API_KEY = "<linear key>"; $en
 As a service: `.venv\Scripts\python -m uvicorn server:api --port 8080`, then
 `POST /v1/chat/completions` with `{"messages": [{"role": "user", "content": "..."}]}`.
 
+## Tracing (Future AGI)
+
+Traced with the traceAI auto tracer (LangChain/LangGraph and Anthropic): no tracing code in the agent.
+Traces land in the Future AGI project `ticket-writer-agent`. Keys come from Future AGI → Keys and are
+never committed. `run-traced.ps1` runs it once, dry, against the dev site:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-traced.ps1
+```
+
+Give the venv's Python by path after `fi-instrument`; a bare `python` can pick a different Python.
+
 ## Settings
 
 | Variable | Default |
