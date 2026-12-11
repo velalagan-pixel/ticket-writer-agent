@@ -51,7 +51,7 @@ def list_teams() -> list[dict]:
 
 
 def find_similar_tickets(text: str) -> list[dict]:
-    """Find existing tickets whose title contains this text, to avoid creating a duplicate.
+    """Find existing tickets whose title contains this text.
     Returns identifier, title, status and url."""
     q = text.strip().lower()
     if not q:
