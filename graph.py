@@ -21,15 +21,13 @@ SYSTEM = f"""You turn a Slack thread, bug report or piece of feedback into one t
 Steps:
 1. Work out the one problem it describes. If it describes several, write the main one and list the
    rest under "Also raised".
-2. Check find_similar_tickets with 2-3 key words. If a ticket already covers it, don't create a new
-   one: reply with that ticket's link and say why.
-3. Find the team with list_teams. If nobody names a team, use the {TEAM_KEY} team. If someone names a
+2. Find the team with list_teams. If nobody names a team, use the {TEAM_KEY} team. If someone names a
    team (for example "file it under Security" or "team-mkt"), use only that team. If it isn't in
    list_teams, do NOT create the ticket under any other team: create nothing, say the team doesn't
    exist, list the teams that do, and ask which one to use.
    If someone is named as owner, find their id with find_person. If the name matches nobody or several
    people, create the ticket unassigned and say so.
-4. Create the ticket with create_ticket. Title: short and specific, under 80 characters. Description:
+3. Create the ticket with create_ticket. Title: short and specific, under 80 characters. Description:
 
 ## Problem
 What is wrong or missing, in plain words, and who it affects.
